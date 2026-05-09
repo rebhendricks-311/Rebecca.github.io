@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebecca Hendricks | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-white: #f0ede6;
+    --cream: #e8e2d9;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --rust: #c05a2e;
+    --sage: #7a8c6e;
+    --text-muted: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--off-white);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--off-white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--gold);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(240,237,230,0.65);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(192,90,46,0.12) 0%, transparent 50%);
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-initials {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22vw;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.15);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    display: flex;
+    gap: 2.5rem;
+    z-index: 2;
+  }
+  .stat { text-align: right; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 0.7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--black);
+    letter-spacing: 0.15em;
+    padding: 0 2.5rem;
+  }
+  .ticker-dot {
+    color: var(--rust);
+    font-size: 1.2rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SKILLS */
+  #skills { background: #0f0f0f; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .skill-category {
+    background: #0f0f0f;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .skill-category:hover { background: #141414; }
+
+  .skill-cat-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(240,237,230,0.12);
+    color: rgba(240,237,230,0.7);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--black); }
+
+  .exp-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+  }
+
+  .exp-timeline {
+    padding-top: 0.3rem;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    padding-right: 2rem;
+  }
+
+  .exp-timeline-item {
+    cursor: pointer;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(240,237,230,0.06);
+    transition: color 0.2s;
+  }
+  .exp-timeline-item.active { color: var(--gold); }
+  .exp-timeline-item:not(.active) { color: var(--text-muted); }
+  .exp-timeline-item:hover:not(.active) { color: rgba(240,237,230,0.6); }
+
+  .exp-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .exp-co {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    margin-top: 0.15rem;
+    opacity: 0.7;
+    line-height: 1.3;
+  }
+
+  .exp-panels { padding-left: 3rem; }
+
+  .exp-panel { display: none; animation: fadeIn 0.35s ease; }
+  .exp-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .exp-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--off-white);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-company {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-dates {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(240,237,230,0.72);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.1em;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: #0f0f0f;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-left p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(240,237,230,0.65);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--off-white);
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--gold); }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .contact-item:hover .contact-icon {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .contact-item-text { font-size: 0.88rem; }
+  .contact-item-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+
+  .contact-right { padding-top: 0.5rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .form-input, .form-textarea {
+    background: rgba(240,237,230,0.04);
+    border: 1px solid rgba(240,237,230,0.1);
+    color: var(--off-white);
+    padding: 0.9rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; }
+  .footer-name { font-family: 'Bebas Neue', sans-serif; color: var(--gold); letter-spacing: 0.15em; }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+  .scroll-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-lr;
+  }
+
+  /* FADE IN ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 5rem 1.5rem; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 5rem; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { height: 240px; }
+    .hero-initials { font-size: 38vw; }
+    .hero-stats { bottom: 1.5rem; right: 1.5rem; gap: 1.5rem; }
+
+    .exp-layout { grid-template-columns: 1fr; }
+    .exp-timeline { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); padding-right: 0; padding-bottom: 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .exp-timeline-item { border-bottom: none; padding: 0.5rem 1rem; border: 1px solid rgba(201,168,76,0.2); }
+    .exp-co { display: none; }
+    .exp-panels { padding-left: 0; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .scroll-indicator { left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RH</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1 class="hero-name">
+      Rebecca<br>
+      <span>Hendricks</span>
+    </h1>
+    <p class="hero-subtitle">
+      Operations leader, creative problem-solver, and e-commerce specialist with 15+ years of experience across warehouse operations, design, digital marketing, and management.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <div class="scroll-text">Scroll</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-initials">RH</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Roles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Operations Management</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Adobe Creative Suite</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">E-Commerce</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Digital Marketing</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Laser Engraving</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Inventory Analysis</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SEO &amp; Google Ads</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CAD Drafting</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Team Leadership</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Operations Management</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Adobe Creative Suite</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">E-Commerce</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Digital Marketing</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Laser Engraving</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Inventory Analysis</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SEO &amp; Google Ads</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CAD Drafting</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Team Leadership</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Bring</div>
+  <h2 class="section-title fade-up">Core Skills</h2>
+
+  <div class="skills-grid fade-up">
+    <div class="skill-category">
+      <div class="skill-cat-title">Design & Creative</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">Adobe Illustrator</span>
+        <span class="skill-tag">Adobe Creative Suite</span>
+        <span class="skill-tag">Graphic Design</span>
+        <span class="skill-tag">AutoCAD / CAD</span>
+        <span class="skill-tag">Blueprint Reading</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">E-Commerce & Marketing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Amazon Seller Central</span>
+        <span class="skill-tag">Etsy Marketplace</span>
+        <span class="skill-tag">eBay</span>
+        <span class="skill-tag">SEO</span>
+        <span class="skill-tag">Google Ads / AdWords</span>
+        <span class="skill-tag">Social Media Management</span>
+        <span class="skill-tag">Digital Marketing</span>
+        <span class="skill-tag">Conversion Optimization</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Operations & Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Office Management</span>
+        <span class="skill-tag">Team Leadership</span>
+        <span class="skill-tag">Training & Development</span>
+        <span class="skill-tag">Inventory Control</span>
+        <span class="skill-tag">Production Planning</span>
+        <span class="skill-tag">Quality Control</span>
+        <span class="skill-tag">Order Fulfillment</span>
+        <span class="skill-tag">Logistics</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Technology & Software</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Excel / Pivot Tables</span>
+        <span class="skill-tag">Google Suite</span>
+        <span class="skill-tag">WordPress</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">Slack</span>
+        <span class="skill-tag">Data Entry</span>
+        <span class="skill-tag">Analytics</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Finance & Analysis</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Sales Tax Filing</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Spreadsheet Design</span>
+        <span class="skill-tag">Sales Forecasting</span>
+        <span class="skill-tag">Accounting</span>
+        <span class="skill-tag">B2B</span>
+        <span class="skill-tag">Keyword Research</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Attention to Detail</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Self-Starter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career History</div>
+  <h2 class="section-title fade-up">Work Experience</h2>
+
+  <div class="exp-layout fade-up">
+    <div class="exp-timeline">
+      <div class="exp-timeline-item active" onclick="showExp(0, this)">
+        <div class="exp-year">2025</div>
+        <div class="exp-co">Avito Custom Tumblers</div>
+      </div>
+      <div class="exp-timeline-item" onclick="showExp(1, this)">
+        <div class="exp-year">2020–23</div>
+        <div class="exp-co">PPC Flexible Packaging</div>
+      </div>
+      <div class="exp-timeline-item" onclick="showExp(2, this)">
+        <div class="exp-year">2013–20</div>
+        <div class="exp-co">Nursery Decals & More</div>
+      </div>
+      <div class="exp-timeline-item" onclick="showExp(3, this)">
+        <div class="exp-year">2013</div>
+        <div class="exp-co">CAD Drafter</div>
+      </div>
+      <div class="exp-timeline-item" onclick="showExp(4, this)">
+        <div class="exp-year">2005–11</div>
+        <div class="exp-co">Blockbuster</div>
+      </div>
+    </div>
+
+    <div class="exp-panels">
+      <!-- Panel 0 -->
+      <div class="exp-panel active">
+        <div class="exp-role">Warehouse Worker / Laser Engraving Tech</div>
+        <div class="exp-company">Avito Custom Tumblers — Royse City, TX</div>
+        <div class="exp-dates">August 2025 – Present</div>
+        <ul class="exp-bullets">
+          <li>Picked, packed, and fulfilled customer orders while performing quality checks to ensure only defect-free products shipped.</li>
+          <li>Set up, calibrated, and operated laser engraving equipment for precise cutting and shaping of materials.</li>
+          <li>Managed product listings on Amazon Seller Central and Etsy, adding new products and editing existing ones.</li>
+          <li>Assisted in developing visual concepts for marketing campaigns using Adobe Creative Suite and Photoshop.</li>
+          <li>Managed and organized digital assets with proper version control and file retrieval systems.</li>
+        </ul>
+      </div>
+      <!-- Panel 1 -->
+      <div class="exp-panel">
+        <div class="exp-role">Machine Operator</div>
+        <div class="exp-company">PPC Flexible Packaging — McKinney, TX</div>
+        <div class="exp-dates">March 2020 – September 2023</div>
+        <ul class="exp-bullets">
+          <li>Operated slitting machines with responsibility for setup, calibration, and production runs.</li>
+          <li>Verified production logs and inspected products for irregularities, imperfections, and quality concerns.</li>
+          <li>Used precision measuring tools, cutters, and shears; read and interpreted complex manufacturing drawings.</li>
+          <li>Assembled units efficiently to meet tight production deadlines.</li>
+        </ul>
+      </div>
+      <!-- Panel 2 -->
+      <div class="exp-panel">
+        <div class="exp-role">Operations Manager</div>
+        <div class="exp-company">Nursery Decals And More, Inc — McKinney, TX</div>
+        <div class="exp-dates">August 2013 – January 2020</div>
+        <ul class="exp-bullets">
+          <li>Organized daily workloads for employees and supervised completion of all projects across the company.</li>
+          <li>Analyzed data to assist with sales forecasting, workflow optimization, and product ordering.</li>
+          <li>Calculated and filed state sales tax on a monthly basis; monitored inventory across peak selling seasons.</li>
+          <li>Listed all merchandise for sale across Amazon, eBay, Etsy, and the company website.</li>
+          <li>Designed merchandise and created training materials; trained new employees across all company functions.</li>
+          <li>Promoted multiple times based on demonstrated ability to drive business success.</li>
+        </ul>
+      </div>
+      <!-- Panel 3 -->
+      <div class="exp-panel">
+        <div class="exp-role">CAD Drafter</div>
+        <div class="exp-company">Carrollton, TX</div>
+        <div class="exp-dates">January 2013 – August 2013</div>
+        <ul class="exp-bullets">
+          <li>Worked closely with project managers and engineers to prepare site plans for construction drawings.</li>
+          <li>Revised construction drawings and modified existing site plans to fit updated company standards.</li>
+          <li>Helped design an initial CAD template for large-scale construction projects.</li>
+          <li>Implemented department-wide drafting standards including text height, line weight, and line type.</li>
+        </ul>
+      </div>
+      <!-- Panel 4 -->
+      <div class="exp-panel">
+        <div class="exp-role">Support Clerk</div>
+        <div class="exp-company">Blockbuster — McKinney, TX</div>
+        <div class="exp-dates">August 2005 – May 2011</div>
+        <ul class="exp-bullets">
+          <li>Assisted management to ensure daily production goals were consistently met.</li>
+          <li>Supervised material flow and order fulfillment; performed quality control on outgoing products.</li>
+          <li>Communicated and recorded production issues to management and worked at pace to meet tight deadlines.</li>
+          <li>Verified and recorded count and condition of all received materials.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title fade-up">Get In Touch</h2>
+
+  <div class="contact-grid fade-up">
+    <div class="contact-left">
+      <p>I'm open to new opportunities and always happy to connect. Whether you have a role in mind or just want to chat — reach out.</p>
+      <div class="contact-info">
+        <a href="mailto:rebhendricks@gmail.com" class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Email</div>
+            rebhendricks@gmail.com
+          </div>
+        </a>
+        <a href="tel:+14696731231" class="contact-item">
+          <div class="contact-icon">✆</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Phone</div>
+            +1 (469) 673-1231
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">◎</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Location</div>
+            Nevada, TX 75173
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="jane@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about the opportunity..."></textarea>
+        </div>
+        <a href="mailto:rebhendricks@gmail.com" class="btn-primary" style="text-align:center;">Send Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 <span class="footer-name">Rebecca Hendricks</span>. All rights reserved.</div>
+  <div class="footer-copy" style="color: rgba(201,168,76,0.4); letter-spacing:0.2em;">NEVADA, TX</div>
+</footer>
+
+<script>
+  // Experience tabs
+  function showExp(index, el) {
+    document.querySelectorAll('.exp-timeline-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.exp-panel')[index].classList.add('active');
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
